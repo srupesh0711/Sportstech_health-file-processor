@@ -41,8 +41,8 @@ abstract class AbstractDataProcessorHandler implements DataProcessorHandler {
 			existingEntity.setActivityName(data.getActivityName());
 			existingEntity.setAvgBpm(data.getAvgBpm());
 			existingEntity.setCalories(data.getCalories());
-			existingEntity.setDistance(data.getDistance() != null ? data.getDistance() * 1000 : data.getDistance());
-			existingEntity.setDuration(data.getDuration() != null ? data.getDuration() / 1000 : data.getDuration());
+			existingEntity.setDistance(data.getDistance());
+			existingEntity.setDuration(data.getDuration());
 			existingEntity.setEndTime(data.getEndTime());
 			existingEntity.setFrequency(data.getFrequency());
 			existingEntity.setIncline(data.getIncline());
