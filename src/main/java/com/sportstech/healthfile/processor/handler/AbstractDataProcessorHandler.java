@@ -53,11 +53,9 @@ abstract class AbstractDataProcessorHandler implements DataProcessorHandler {
 			existingEntity.setSpeed(data.getSpeed());
 			existingEntity.setSpm(data.getSpm());
 			existingEntity.setSteps(data.getSteps());
+			existingEntity.setClient(data.getClient());
+			existingEntity.setCategoryName(data.getCategoryName());
 		}
-		// String[] ignoredProperties = {};
-		log.info("existingEntity =============: {}", existingEntity.getActivityId());
-		// BeanUtils.copyProperties(data, existingEntity, ignoredProperties);
-		// log.info("existingEntity =============: {}", existingEntity.getId());
 
 		healthFileDataRepository.save(existingEntity);
 	}
