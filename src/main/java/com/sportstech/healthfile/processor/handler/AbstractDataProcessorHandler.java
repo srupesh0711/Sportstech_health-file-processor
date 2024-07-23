@@ -56,7 +56,6 @@ abstract class AbstractDataProcessorHandler implements DataProcessorHandler {
 			existingEntity.setClient(data.getClient());
 			existingEntity.setCategoryName(data.getCategoryName());
 		}
-
 		healthFileDataRepository.save(existingEntity);
 	}
 
