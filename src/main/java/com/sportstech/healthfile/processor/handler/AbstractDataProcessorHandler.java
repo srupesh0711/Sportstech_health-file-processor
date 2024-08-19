@@ -25,8 +25,9 @@ abstract class AbstractDataProcessorHandler implements DataProcessorHandler {
 	@Autowired
 	protected HealthFileDataRepository healthFileDataRepository;
 
-	protected void sendSyncUpdate(String deviceName, String status) {
-		SyncDataUpdateEventData data = SyncDataUpdateEventData.builder().deviceName(deviceName).syncStatus(status).build();
+	protected void sendSyncUpdate(String deviceName, String status, Long userId) {
+		SyncDataUpdateEventData data = SyncDataUpdateEventData.builder().deviceName(deviceName).syncStatus(status)
+				.userId(userId).build();
 		Event<SyncDataUpdateEventData> updateEvent = Event.<SyncDataUpdateEventData>builder()
 				.name("health-file-sync-data-update").data(data).build();
 		kafkaUtil.sendMessage(syncDataUpdateTopic, updateEvent);

@@ -16,7 +16,7 @@ public class AppleWatchActivityDataProcessorHandler extends AbstractDataProcesso
 	@Override
 	public void processData(Event<HealthFileData> event) {
 		updateHealthFileData(event.getData());
-		sendSyncUpdate("APPLE_WATCH", "COMPLETED");
+		sendSyncUpdate("APPLE_WATCH", "COMPLETED", null);
 	}
 
 }

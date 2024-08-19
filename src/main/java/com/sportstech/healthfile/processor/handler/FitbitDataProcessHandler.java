@@ -20,7 +20,7 @@ public class FitbitDataProcessHandler extends AbstractDataProcessorHandler {
 	public void processData(Event<HealthFileData> event) {
 		log.info("FITBIT :: AcitivityId : {}", event.getData().getActivityId());
 		updateHealthFileData(event.getData());
-		sendSyncUpdate("FITBIT", "COMPLETED");
+		sendSyncUpdate("FITBIT", "COMPLETED", null);
 	}
 
 }
