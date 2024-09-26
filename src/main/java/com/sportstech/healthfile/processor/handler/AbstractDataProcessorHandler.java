@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 
 import com.sportstech.config.model.Event;
+import com.sportstech.config.util.AuthUtil;
 import com.sportstech.config.util.KafkaUtil;
 import com.sportstech.healthfile.processor.jpa.repository.HealthFileDataRepository;
 import com.sportstech.model.healthfile.HealthFileData;
@@ -29,7 +30,7 @@ abstract class AbstractDataProcessorHandler implements DataProcessorHandler {
 		SyncDataUpdateEventData data = SyncDataUpdateEventData.builder().deviceName(deviceName).syncStatus(status)
 				.userId(userId).build();
 		Event<SyncDataUpdateEventData> updateEvent = Event.<SyncDataUpdateEventData>builder()
-				.name("health-file-sync-data-update").data(data).build();
+				.name("health-file-sync-data-update").token(AuthUtil.getAuthToken()).data(data).build();
 		kafkaUtil.sendMessage(syncDataUpdateTopic, updateEvent);
 	}
 
