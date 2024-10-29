@@ -15,6 +15,7 @@
 	<description>Health File Processor Service for Sportstech Live</description>
 	<properties>
 		<java.version>17</java.version>
+		<stl-config.version>0.0.26</stl-config.version>
 		<health-file-model-library.version>0.0.8</health-file-model-library.version>
 	</properties>
 	<dependencies>
@@ -70,6 +71,12 @@
 			<groupId>com.sportstech</groupId>
 			<artifactId>health-file-model-library</artifactId>
 			<version>${health-file-model-library.version}</version>
+		</dependency>
+		
+		<dependency>
+			<groupId>com.sportstech</groupId>
+			<artifactId>config</artifactId>
+			<version>${stl-config.version}</version>
 		</dependency>
 		
 		<!--Test Dependencies-->
