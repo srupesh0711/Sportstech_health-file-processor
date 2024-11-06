@@ -23,10 +23,7 @@ public class WorkoutHistoryDataProcessorHandler extends AbstractDataProcessorHan
 
 		updateHealthFileData(event.getData());
 
-		// .orElseThrow(() -> new EntityNotFoundException("Entity not found with id " +
-		// event.getData().getActivityId()));
-
-		sendSyncUpdate("WORKOUT_HISTORY", "COMPLETED", null);
+		// sendSyncUpdate("WORKOUT_HISTORY", "COMPLETED", null);
 	}
 
 }
