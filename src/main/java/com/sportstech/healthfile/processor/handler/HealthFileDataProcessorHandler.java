@@ -18,9 +18,7 @@ public class HealthFileDataProcessorHandler {
 	public void processData(Event<HealthFileData> event) {
 		Optional<DataProcessorHandler> implementation = implementations.stream().filter(impl -> impl.supports(event))
 				.findFirst();
-		if (implementation.isPresent()) {
-			implementation.get().processData(event);
-		}
+		implementation.ifPresent(dataProcessorHandler -> dataProcessorHandler.processData(event));
 	}
 
 }

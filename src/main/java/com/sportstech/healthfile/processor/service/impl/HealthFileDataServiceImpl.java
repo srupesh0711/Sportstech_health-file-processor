@@ -21,14 +21,10 @@ public class HealthFileDataServiceImpl implements HealthFileDataService {
 	@Override
 	public UserHealthFileDataAnalyticsDTO userTotalHistoryAnalyticsData(Long from, Long to) {
 		Long userId = AuthUtil.getUserPrincipal().getUserId();
-		if (from == null) {
-			from = (long) 0000000000;
-			to = Instant.now().getEpochSecond();
-		}
 		TotalAnalyticsDTO healthFileAnalytics = healthFileDataRepository.findHealthFileAnalyticsData(userId, from, to);
 		UserHealthFileDataAnalyticsDTO res = new UserHealthFileDataAnalyticsDTO();
 		if (!Objects.isNull(healthFileAnalytics)) {
-			res = UserHealthFileDataAnalyticsDTO.builder().totalCalories(healthFileAnalytics.getTotalCalories())
+			return UserHealthFileDataAnalyticsDTO.builder().totalCalories(healthFileAnalytics.getTotalCalories())
 					.totalDistance(healthFileAnalytics.getTotalDistance())
 					.totalElapsedTime(healthFileAnalytics.getTotalDuration()).avgBpm(healthFileAnalytics.getAvgBpm()).build();
 		}

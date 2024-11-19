@@ -2,6 +2,7 @@ package com.sportstech.healthfile.processor.handler;
 
 import java.util.Optional;
 
+import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 
@@ -24,6 +25,9 @@ abstract class AbstractDataProcessorHandler implements DataProcessorHandler {
 	private KafkaUtil kafkaUtil;
 
 	@Autowired
+	private RedissonClient redissonClient;
+
+	@Autowired
 	protected HealthFileDataRepository healthFileDataRepository;
 
 	protected void sendSyncUpdate(String deviceName, String status, Long userId) {
@@ -35,31 +39,36 @@ abstract class AbstractDataProcessorHandler implements DataProcessorHandler {
 	}
 
 	protected void updateHealthFileData(HealthFileData data) {
-		Optional<HealthFileData> existingEntityData = healthFileDataRepository.findByActivityId(data.getActivityId());
-		HealthFileData existingEntity = data;
-		if (existingEntityData.isPresent()) {
-			existingEntity = existingEntityData.get();
-			existingEntity.setActivityId(data.getActivityId());
-			existingEntity.setActivityName(data.getActivityName());
-			existingEntity.setAvgBpm(data.getAvgBpm());
-			existingEntity.setCalories(data.getCalories());
-			existingEntity.setDistance(data.getDistance());
-			existingEntity.setDuration(data.getDuration());
-			existingEntity.setEndTime(data.getEndTime());
-			existingEntity.setFrequency(data.getFrequency());
-			existingEntity.setIncline(data.getIncline());
-			existingEntity.setPace(data.getPace());
-			existingEntity.setPowerConsumption(data.getPowerConsumption());
-			existingEntity.setResistance(data.getResistance());
-			existingEntity.setRpm(data.getRpm());
-			existingEntity.setSpeed(data.getSpeed());
-			existingEntity.setSpm(data.getSpm());
-			existingEntity.setSteps(data.getSteps());
-			existingEntity.setClient(data.getClient());
-			existingEntity.setCategoryName(data.getCategoryName());
-			existingEntity.setCategoryConstant(data.getCategoryConstant());
+
+		Optional<HealthFileData> existingHealthFileData = healthFileDataRepository.findByActivityId(data.getActivityId());
+		if (existingHealthFileData.isPresent()) {
+			HealthFileData healthFileData = existingHealthFileData.get();
+			healthFileData.setActivityId(data.getActivityId());
+			healthFileData.setActivityName(data.getActivityName());
+			healthFileData.setAvgBpm(data.getAvgBpm());
+			healthFileData.setCalories(data.getCalories());
+			healthFileData.setDistance(data.getDistance());
+			healthFileData.setDuration(data.getDuration());
+			healthFileData.setEndTime(data.getEndTime());
+			healthFileData.setFrequency(data.getFrequency());
+			healthFileData.setIncline(data.getIncline());
+			healthFileData.setPace(data.getPace());
+			healthFileData.setPowerConsumption(data.getPowerConsumption());
+			healthFileData.setResistance(data.getResistance());
+			healthFileData.setRpm(data.getRpm());
+			healthFileData.setSpeed(data.getSpeed());
+			healthFileData.setSpm(data.getSpm());
+			healthFileData.setSteps(data.getSteps());
+			healthFileData.setClient(data.getClient());
+			healthFileData.setCategoryName(data.getCategoryName());
+			healthFileData.setCategoryConstant(data.getCategoryConstant());
+			log.info("updating health file data : {}", data.getActivityId());
+			healthFileDataRepository.save(healthFileData);
+		} else {
+			log.info("saving new health file data : {}", data.getActivityId());
+			healthFileDataRepository.save(data);
 		}
-		healthFileDataRepository.save(existingEntity);
+
 	}
 
 }
