@@ -50,6 +50,8 @@ spec:
         env:
         - name: PROFILE
           value: "staging"
+        - name: ENVIRONMENT
+          value: "staging"
         - name: JAVA_OPTS
           value: "-Xms1.5g -Xmx1.5g"  # JVM heap size options
         - name: POD_IP
