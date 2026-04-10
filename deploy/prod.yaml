@@ -74,6 +74,14 @@ spec:
 
         - name: OTEL_EXPORTER_OTLP_PROTOCOL
           value: "grpc"
+        - name: OTEL_INSTRUMENTATION_KAFKA_ENABLED
+          value: "true"
+        - name: OTEL_INSTRUMENTATION_MESSAGING_EXPERIMENTAL_RECEIVE_TELEMETRY_ENABLED
+          value: "true"
+        - name: OTEL_INSTRUMENTATION_REDISSON_ENABLED
+          value: "false"   # ← disables all Redisson/Redis spans at source
+        - name: OTEL_INSTRUMENTATION_HIKARICP_ENABLED  
+          value: "false"
         #- name: JAVA_OPTS
         #  value: "-Xms2g -Xmx3g"  # Set JVM heap size for production
         resources:
